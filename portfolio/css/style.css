@@ -1,0 +1,213 @@
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero-section {
+  height: 100vh;
+  background: url('../images/background-image.jpg') no-repeat center center/cover;
+  position: relative;
+}
+
+/* Dark overlay on hero background */
+.hero-section .section-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+/* Content sits above overlay */
+.hero-content {
+  z-index: 2;
+  padding-top: 80px;
+  /* spacing for navbar */
+}
+
+/* ================================
+   NAVBAR
+================================ */
+
+#mainNavbar {
+  z-index: 3;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+#mainNavbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+#mainNavbar .nav-link {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+#mainNavbar.scrolled .nav-link {
+  color: #000 !important;
+}
+
+#mainNavbar .btn-outline-light {
+  border-color: #fff;
+  color: #fff;
+}
+
+#mainNavbar.scrolled .btn-outline-light {
+  border-color: #000;
+  color: #000;
+}
+
+/* ================================
+   HERO IMAGE (Hover + Parallax)
+================================ */
+
+/* Wrapper — keeps image inside the hero section */
+.hero-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  /* prevents oversized image */
+  overflow: hidden;
+  /* prevents breakout */
+  margin: 0 auto;
+  border-radius: 15px;
+  perspective: 1000px;
+  /* enables 3D tilt */
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 720px) {
+  .hero-image {
+    display: none;
+  }
+}
+
+/* Tilt class added by JS on mousemove */
+.hero-image.tilt {
+  transform: rotateX(var(--rotateX)) rotateY(var(--rotateY));
+}
+
+/* The actual image */
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  max-height: 75vh;
+  /* keeps image inside hero section */
+  object-fit: cover;
+
+  border-radius: 15px;
+  transition: transform 0.6s ease;
+}
+
+/* Zoom-in effect */
+.hero-image:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay that fades in */
+.hero-image .image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(0, 0, 0);
+  opacity: 0;
+  border-radius: inherit;
+  z-index: 1;
+  transition: opacity 0.6s ease;
+}
+
+.hero-image:hover .image-overlay {
+  opacity: 0.7;
+}
+
+/* Text at bottom of image */
+.hero-image .image-text {
+  position: absolute;
+  padding: 10px;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  /* starts lower */
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  padding: 5px;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Fade + slide up */
+.hero-image:hover .image-text {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* PROJECT SECTION */
+.projects-section {
+  padding: 20px;
+  position: relative;
+  background: linear-gradient(to bottom, #2b2b2b, #000);
+  height: auto;
+}
+
+.project-section-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  padding: 40px 0;
+  background-color: #383737;
+  color: #fff;
+}
+
+/* Stretch both columns equally */
+.contact-row {
+  display: flex;
+  align-items: stretch;
+}
+
+/* FORM column */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+}
+
+/* INFO column */
+.contact-info {
+  background-color: #414141;
+  padding: 20px;
+  border-radius: 5px;
+  height: 100%;
+}
+
+.info-row strong {
+  min-width: 90px;
+}
+
+footer .row {
+  padding: 20px;
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+footer ul {
+  display: block;
+}
+
+footer ul li {
+  list-style-type: none;
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+}
